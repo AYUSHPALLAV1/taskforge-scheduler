@@ -1,8 +1,8 @@
 # TaskForge — Distributed Job Scheduling Platform
 
-> A production-grade, multi-tenant background job scheduler built on Node.js, NestJS, PostgreSQL, and Redis — with zero infrastructure cost using free-tier cloud services.
+> A multi-tenant background job scheduler built on Node.js, NestJS, PostgreSQL, and Redis.
 
-[![CI](https://github.com/yourusername/taskforge-scheduler/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/taskforge-scheduler/actions)
+[![CI](https://github.com/AYUSHPALLAV1/taskforge-scheduler/actions/workflows/ci.yml/badge.svg)](https://github.com/AYUSHPALLAV1/taskforge-scheduler/actions)
 
 ---
 
@@ -79,7 +79,7 @@ taskforge/
 
 ### 1. Clone and install
 ```bash
-git clone https://github.com/yourusername/taskforge-scheduler
+git clone https://github.com/AYUSHPALLAV1/taskforge-scheduler
 cd taskforge-scheduler
 pnpm install
 ```
@@ -291,10 +291,14 @@ UPDATE jobs
 COMMIT;
 ```
 
-**Result**: 20 workers claiming from 500 jobs simultaneously = exactly 500 unique claims, zero duplicates.
+**Test target** — With 20 workers and 500 jobs, verify unique claims separately from execution. A worker can crash after a side effect and before acknowledgement. Use idempotency keys and test retries.
 
 ---
 
 ## 📜 License
 
 MIT © TaskForge contributors
+
+### Retry calculator smoke check
+
+With Node 24, run `node apps/api/src/worker/retry-check.mjs` from the repository root. This verifies the standalone retry calculator. The deployed worker still has its own implementation. The check does not exercise PostgreSQL, Redis or the scheduling loop.
