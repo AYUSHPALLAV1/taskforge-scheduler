@@ -1,25 +1,10 @@
+import { calculateRetryDelay } from './retry-delay';
 import { Test, TestingModule } from '@nestjs/testing';
 
 // =============================================
 // UNIT TEST: Retry delay calculator
 // =============================================
 describe('Retry Delay Calculator', () => {
-  function calculateRetryDelay(policy: any, attempt: number): number {
-    if (!policy) return 1000 * Math.pow(2, attempt);
-    const base = policy.baseDelayMs || 1000;
-    const max = policy.maxDelayMs || 60000;
-    let delay: number;
-    switch (policy.strategy) {
-      case 'Fixed': delay = base; break;
-      case 'Linear': delay = base * (attempt + 1); break;
-      case 'ExponentialBackoff':
-      default:
-        delay = base * Math.pow(2, attempt);
-        if (policy.jitter) delay *= 0.8 + Math.random() * 0.4;
-    }
-    return Math.min(delay, max);
-  }
-
   it('Fixed strategy returns base delay regardless of attempt', () => {
     const p = { strategy: 'Fixed', baseDelayMs: 5000, maxDelayMs: 60000, jitter: false };
     expect(calculateRetryDelay(p, 0)).toBe(5000);
