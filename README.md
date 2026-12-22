@@ -301,4 +301,4 @@ MIT © TaskForge contributors
 
 ### Retry calculator smoke check
 
-With Node 24, run `node apps/api/src/worker/retry-check.mjs` from the repository root. This verifies the standalone retry calculator. The deployed worker still has its own implementation. The check does not exercise PostgreSQL, Redis or the scheduling loop.
+With Node 24, run `node apps/api/src/worker/retry-check.mjs` from the repository root. This verifies the standalone retry calculator. The worker delegates delay calculations to this function. With no configured policy, exponential delays are capped at 60 seconds. The check does not exercise PostgreSQL, Redis or the scheduling loop.
